@@ -380,7 +380,7 @@ const targets = apiKey.startsWith("AQ.")
                     let data = null;
                     let lastStatus = "";
 
-                    for (const endpoint of targets) {
+                    if (apiKey.startsWith("gsk_")) { const gr = await fetch("https://api.groq.com/openai/v1/chat/completions", { method: "POST", headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` }, body: JSON.stringify({ model: "meta-llama/llama-4-scout-17b-16e-instruct", messages: [{ role: "user", content: [{ type: "text", text: promptText }, { type: "image_url", image_url: { url: `data:image/jpeg;base64,${base64Data}` } }] }] }) }); if (!gr.ok) throw new Error(`HTTP_${gr.status}`); const gd = await gr.json(); data = { candidates: [{ content: { parts: [{ text: gd.choices[0].message.content }] } }] }; } else for (const endpoint of targets) {
                         const response = await fetch(endpoint, {
                             method: "POST",
                             headers: { "Content-Type": "application/json" },
@@ -522,6 +522,7 @@ const targets = apiKey.startsWith("AQ.")
         init();
     }
 })();
+
 
 
 
