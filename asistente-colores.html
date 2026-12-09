@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="es">
 <head>
   <!-- Contentsquare -->
@@ -126,6 +126,8 @@
               <input type="file" id="prenda-input" accept="image/*" capture="environment" class="visually-hidden">
               <button type="button" class="btn btn--small btn--outline" id="camara-btn">Usar cámara</button>
               <button type="button" class="btn btn--small btn--outline" id="captura-btn" hidden>Capturar foto</button>
+              <button type="button" class="btn btn--small" id="analizar-prenda-btn" hidden>✨ Analizar prenda completa</button>
+              <button type="button" class="btn btn--small btn--outline" id="config-api-btn" title="Configurar API Key de Gemini en sesión">🔑 API Key</button>
               <button type="button" class="btn btn--small btn--outline" id="limpiar-seleccion-btn" hidden>Limpiar selección</button>
             </div>
 
@@ -217,4 +219,5 @@
   <script src="/js/color-matcher.js?v=2" defer></script>
 <script id="fix-loader-all">window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(l){l.style.opacity="0";setTimeout(function(){l.style.display="none";},300);}});setTimeout(function(){var l=document.getElementById("page-loader");if(l)l.style.display="none";},1200);</script></body>
 </html>
+
 
