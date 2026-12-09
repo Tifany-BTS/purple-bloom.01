@@ -338,7 +338,37 @@
                         '{"prenda":"nombre corto de la prenda y color principal","hex":"#HEX_PRINCIPAL","estilo":"descripción breve del corte y estilo","combinaciones":[{"color":"Nombre del tono","hex":"#HEX","veredicto":"Combina bien","razon":"Por qué combina con esta prenda específica"},{"color":"...","hex":"#HEX","veredicto":"Combina bien","razon":"..."},{"color":"...","hex":"#HEX","veredicto":"Con precaución","razon":"..."},{"color":"...","hex":"#HEX","veredicto":"Evitar","razon":"..."}]}'
                     ].join(" ");
 
-                    const targets = apiKey.startsWith("AQ.")
+                    let data = null;
+let lastStatus = "";
+
+if (apiKey.startsWith("gsk_")) {
+    const groqRes = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+            model: "meta-llama/llama-4-scout-17b-16e-instruct",
+            messages: [{
+                role: "user",
+                content: [
+                    { type: "text", text: promptText },
+                    { type: "image_url", image_url: { url: `data:image/jpeg;base64,${base64Data}` } }
+                ]
+            }],
+            temperature: 0.2
+        })
+    });
+    if (!groqRes.ok) {
+        const errBody = await groqRes.json().catch(() => ({}));
+        throw new Error(errBody?.error?.message || `HTTP_${groqRes.status}`);
+    }
+    const groqData = await groqRes.json();
+    const content = groqData.choices?.[0]?.message?.content || "";
+    data = { candidates: [{ content: { parts: [{ text: content }] } }] };
+}
+const targets = apiKey.startsWith("AQ.")
     ? [
         `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
         `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`
@@ -492,6 +522,9 @@
         init();
     }
 })();
+
+
+
 
 
 
