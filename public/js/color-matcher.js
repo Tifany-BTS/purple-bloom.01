@@ -338,33 +338,55 @@
                         '{"prenda":"nombre corto de la prenda y color principal","hex":"#HEX_PRINCIPAL","estilo":"descripción breve del corte y estilo","combinaciones":[{"color":"Nombre del tono","hex":"#HEX","veredicto":"Combina bien","razon":"Por qué combina con esta prenda específica"},{"color":"...","hex":"#HEX","veredicto":"Combina bien","razon":"..."},{"color":"...","hex":"#HEX","veredicto":"Con precaución","razon":"..."},{"color":"...","hex":"#HEX","veredicto":"Evitar","razon":"..."}]}'
                     ].join(" ");
 
-                    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+                    const targets = apiKey.startsWith("AQ.")
+    ? [
+        `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://aiplatform.googleapis.com/v1beta1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`
+      ]
+    : [
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`
+      ];
+                    let data = null;
+                    let lastStatus = "";
 
-                    const response = await fetch(endpoint, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            contents: [{
-                                parts: [
-                                    { text: promptText },
-                                    { inline_data: { mime_type: "image/jpeg", data: base64Data } }
-                                ]
-                            }],
-                            generationConfig: {
-                                temperature: 0.4,
-                                responseMimeType: "application/json"
-                            }
-                        })
-                    });
+                    for (const endpoint of targets) {
+                        const response = await fetch(endpoint, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                contents: [{
+                                    role: "user",
+                                    parts: [
+                                        { text: promptText },
+                                        { inline_data: { mime_type: "image/jpeg", data: base64Data } }
+                                    ]
+                                }],
+                                generationConfig: { temperature: 0.4 }
+                            })
+                        });
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP_${response.status}`);
+                        if (response.ok) {
+                            data = await response.json();
+                            break;
+                        }
+                        lastStatus = `${response.status}`;
+                        if (response.status === 400) {
+                            const errBody = await response.json().catch(() => ({}));
+                            throw new Error(errBody?.error?.message || `HTTP_${response.status}`);
+                        }
                     }
 
-                    const data = await response.json();
+                    if (!data) {
+                        throw new Error(`HTTP_${lastStatus}`);
+                    }
+
                     const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                    const cleanJson = rawText.replace(/```json|```/gi, "").trim();
-                    const parsed = JSON.parse(cleanJson);
+                    const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+                    if (!jsonMatch) {
+                        throw new Error("Respuesta sin JSON válido");
+                    }
+                    const parsed = JSON.parse(jsonMatch[0]);
 
                     setResultVisible(true);
                     swatchEl.style.backgroundColor = parsed.hex || "#7b1fa2";
@@ -396,7 +418,7 @@
                     console.error("[Purple Bloom IA] Error controlado:", err);
                     setResultVisible(false);
                     guideBody.innerHTML = '<tr><td colspan="3">No se pudo completar el análisis inteligente en este momento.</td></tr>';
-                    showError("Error de conexión con el asistente de IA: verifica tu conexión a internet o la validez de tu API Key e inténtalo de nuevo.");
+                    showError(`Error de conexión con el asistente de IA (${err.message || "sin red"}): verifica tu conexión a internet o la validez de tu API Key e inténtalo de nuevo.`);
                 } finally {
                     analyzeBtn.disabled = false;
                     analyzeBtn.textContent = originalLabel;
@@ -470,3 +492,8 @@
         init();
     }
 })();
+
+
+
+
+
