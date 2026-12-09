@@ -25,7 +25,97 @@
       if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <!-- Paste this right before your closing </head> tag -->
+  <!-- Paste this right before your closing 
+
+
+<style id="tema-dorado-seccion">
+  body.pb-editorial-light, body.pb-editorial-light main, body.pb-editorial-light section {
+    background: #3B1954 !important;
+    background-color: #3B1954 !important;
+    color: #FFFFFF !important;
+  }
+  body.pb-editorial-dark, body.pb-editorial-dark main, body.pb-editorial-dark section {
+    background: #250E36 !important;
+    background-color: #250E36 !important;
+    color: #FFFFFF !important;
+  }
+  body[class*="pb-editorial-"] main h1, body[class*="pb-editorial-"] main h2 {
+    color: #FFFFFF !important;
+  }
+  body[class*="pb-editorial-"] main p, body[class*="pb-editorial-"] main td, body[class*="pb-editorial-"] main span {
+    color: #EAE2F3 !important;
+  }
+  body[class*="pb-editorial-"] main th,
+  body[class*="pb-editorial-"] main caption,
+  body[class*="pb-editorial-"] [class*="titulo"],
+  body[class*="pb-editorial-"] [class*="subtitulo"],
+  body[class*="pb-editorial-"] [class*="label"] {
+    color: #E6C786 !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+  }
+  body[class*="pb-editorial-"] #color-resultado {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(230,199,134,0.35) !important;
+  }
+  body[class*="pb-editorial-"] #prenda-dropzone {
+    background: rgba(255,255,255,0.04) !important;
+    border-color: rgba(230,199,134,0.45) !important;
+  }
+  body[class*="pb-editorial-"] table tr {
+    border-bottom-color: rgba(255,255,255,0.14) !important;
+  }
+  body.pb-asesor-light #prenda-dropzone > div,
+  body.pb-asesor-light #prenda-dropzone canvas,
+  body.pb-asesor-light #prenda-dropzone video,
+  body.pb-asesor-light #prenda-preview,
+  body.pb-asesor-light [class*="dropzone"] > div {
+    background: #4A2368 !important;
+    background-color: #4A2368 !important;
+    border-color: rgba(230,199,134,0.28) !important;
+  }
+  body.pb-asesor-dark #prenda-dropzone > div,
+  body.pb-asesor-dark #prenda-dropzone canvas,
+  body.pb-asesor-dark #prenda-dropzone video,
+  body.pb-asesor-dark #prenda-preview,
+  body.pb-asesor-dark [class*="dropzone"] > div {
+    background: #33154A !important;
+    background-color: #33154A !important;
+    border-color: rgba(230,199,134,0.22) !important;
+  }
+  body.pb-asesor-light #prenda-dropzone *:not(svg):not(path):not(button):not(p):not(span) {
+    background: #4A2368 !important;
+    background-color: #4A2368 !important;
+    border-color: rgba(230,199,134,0.28) !important;
+  }
+  body.pb-asesor-dark #prenda-dropzone *:not(svg):not(path):not(button):not(p):not(span) {
+    background: #33154A !important;
+    background-color: #33154A !important;
+    border-color: rgba(230,199,134,0.22) !important;
+  }
+</style>
+<script>
+  (function(){
+    const syncEditorialTheme = () => {
+      const isDark = document.documentElement.classList.contains('dark') ||
+                     document.body.classList.contains('dark') ||
+                     document.body.classList.contains('dark-mode') ||
+                     document.body.classList.contains('dark-theme') ||
+                     document.documentElement.getAttribute('data-theme') === 'dark' ||
+                     document.body.getAttribute('data-theme') === 'dark' ||
+                     localStorage.getItem('theme') === 'dark' ||
+                     localStorage.getItem('pb-theme') === 'dark';
+      document.body.classList.toggle('pb-editorial-dark', isDark);
+      document.body.classList.toggle('pb-editorial-light', !isDark);
+    };
+    window.addEventListener('DOMContentLoaded', () => {
+      syncEditorialTheme();
+      new MutationObserver(syncEditorialTheme).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['class', 'data-theme'] });
+      document.addEventListener('click', () => setTimeout(syncEditorialTheme, 30));
+    });
+  })();
+</script>
+</head> tag -->
 <script type="text/javascript">
   (function(e,c){if(!c.__SV){var l,h;window.mixpanel=c;c._i=[];c.init=function(q,r,f){function t(d,a){var g=a.split(".");2==g.length&&(d=d[g[0]],a=g[1]);d[a]=function(){d.push([a].concat(Array.prototype.slice.call(arguments,0)))}}var b=c;"undefined"!==typeof f?b=c[f]=[]:f="mixpanel";b.people=b.people||[];b.toString=function(d){var a="mixpanel";"mixpanel"!==f&&(a+="."+f);d||(a+=" (stub)");return a};b.people.toString=function(){return b.toString(1)+".people (stub)"};l="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders start_session_recording stop_session_recording people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");
   for(h=0;h<l.length;h++)t(b,l[h]);var n="set set_once union unset remove delete".split(" ");b.get_group=function(){function d(p){a[p]=function(){b.push([g,[p].concat(Array.prototype.slice.call(arguments,0))])}}for(var a={},g=["get_group"].concat(Array.prototype.slice.call(arguments,0)),m=0;m<n.length;m++)d(n[m]);return a};c._i.push([q,r,f])};c.__SV=1.2;var k=e.createElement("script");k.type="text/javascript";k.async=!0;k.src="undefined"!==typeof MIXPANEL_CUSTOM_LIB_URL?MIXPANEL_CUSTOM_LIB_URL:"file:"===
@@ -36,6 +126,96 @@
     record_sessions_percent: 100,
   })
 
+</script>
+
+
+
+<style id="tema-dorado-seccion">
+  body.pb-editorial-light, body.pb-editorial-light main, body.pb-editorial-light section {
+    background: #3B1954 !important;
+    background-color: #3B1954 !important;
+    color: #FFFFFF !important;
+  }
+  body.pb-editorial-dark, body.pb-editorial-dark main, body.pb-editorial-dark section {
+    background: #250E36 !important;
+    background-color: #250E36 !important;
+    color: #FFFFFF !important;
+  }
+  body[class*="pb-editorial-"] main h1, body[class*="pb-editorial-"] main h2 {
+    color: #FFFFFF !important;
+  }
+  body[class*="pb-editorial-"] main p, body[class*="pb-editorial-"] main td, body[class*="pb-editorial-"] main span {
+    color: #EAE2F3 !important;
+  }
+  body[class*="pb-editorial-"] main th,
+  body[class*="pb-editorial-"] main caption,
+  body[class*="pb-editorial-"] [class*="titulo"],
+  body[class*="pb-editorial-"] [class*="subtitulo"],
+  body[class*="pb-editorial-"] [class*="label"] {
+    color: #E6C786 !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+  }
+  body[class*="pb-editorial-"] #color-resultado {
+    background: rgba(255,255,255,0.06) !important;
+    border-color: rgba(230,199,134,0.35) !important;
+  }
+  body[class*="pb-editorial-"] #prenda-dropzone {
+    background: rgba(255,255,255,0.04) !important;
+    border-color: rgba(230,199,134,0.45) !important;
+  }
+  body[class*="pb-editorial-"] table tr {
+    border-bottom-color: rgba(255,255,255,0.14) !important;
+  }
+  body.pb-asesor-light #prenda-dropzone > div,
+  body.pb-asesor-light #prenda-dropzone canvas,
+  body.pb-asesor-light #prenda-dropzone video,
+  body.pb-asesor-light #prenda-preview,
+  body.pb-asesor-light [class*="dropzone"] > div {
+    background: #4A2368 !important;
+    background-color: #4A2368 !important;
+    border-color: rgba(230,199,134,0.28) !important;
+  }
+  body.pb-asesor-dark #prenda-dropzone > div,
+  body.pb-asesor-dark #prenda-dropzone canvas,
+  body.pb-asesor-dark #prenda-dropzone video,
+  body.pb-asesor-dark #prenda-preview,
+  body.pb-asesor-dark [class*="dropzone"] > div {
+    background: #33154A !important;
+    background-color: #33154A !important;
+    border-color: rgba(230,199,134,0.22) !important;
+  }
+  body.pb-asesor-light #prenda-dropzone *:not(svg):not(path):not(button):not(p):not(span) {
+    background: #4A2368 !important;
+    background-color: #4A2368 !important;
+    border-color: rgba(230,199,134,0.28) !important;
+  }
+  body.pb-asesor-dark #prenda-dropzone *:not(svg):not(path):not(button):not(p):not(span) {
+    background: #33154A !important;
+    background-color: #33154A !important;
+    border-color: rgba(230,199,134,0.22) !important;
+  }
+</style>
+<script>
+  (function(){
+    const syncEditorialTheme = () => {
+      const isDark = document.documentElement.classList.contains('dark') ||
+                     document.body.classList.contains('dark') ||
+                     document.body.classList.contains('dark-mode') ||
+                     document.body.classList.contains('dark-theme') ||
+                     document.documentElement.getAttribute('data-theme') === 'dark' ||
+                     document.body.getAttribute('data-theme') === 'dark' ||
+                     localStorage.getItem('theme') === 'dark' ||
+                     localStorage.getItem('pb-theme') === 'dark';
+      document.body.classList.toggle('pb-editorial-dark', isDark);
+      document.body.classList.toggle('pb-editorial-light', !isDark);
+    };
+    window.addEventListener('DOMContentLoaded', () => {
+      syncEditorialTheme();
+      new MutationObserver(syncEditorialTheme).observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['class', 'data-theme'] });
+      document.addEventListener('click', () => setTimeout(syncEditorialTheme, 30));
+    });
+  })();
 </script>
 </head>
 <body>
@@ -52,7 +232,35 @@
       <circle cx="32" cy="32" r="2.2"/>
     </svg>
   </div>
-  <noscript><style>.page-loader{display:none}</style></noscript>
+  <noscript><style>.page-loader{display:none}  body.pb-asesor-light #prenda-dropzone > div,
+  body.pb-asesor-light #prenda-dropzone canvas,
+  body.pb-asesor-light #prenda-dropzone video,
+  body.pb-asesor-light #prenda-preview,
+  body.pb-asesor-light [class*="dropzone"] > div {
+    background: #4A2368 !important;
+    background-color: #4A2368 !important;
+    border-color: rgba(230,199,134,0.28) !important;
+  }
+  body.pb-asesor-dark #prenda-dropzone > div,
+  body.pb-asesor-dark #prenda-dropzone canvas,
+  body.pb-asesor-dark #prenda-dropzone video,
+  body.pb-asesor-dark #prenda-preview,
+  body.pb-asesor-dark [class*="dropzone"] > div {
+    background: #33154A !important;
+    background-color: #33154A !important;
+    border-color: rgba(230,199,134,0.22) !important;
+  }
+  body.pb-asesor-light #prenda-dropzone *:not(svg):not(path):not(button):not(p):not(span) {
+    background: #4A2368 !important;
+    background-color: #4A2368 !important;
+    border-color: rgba(230,199,134,0.28) !important;
+  }
+  body.pb-asesor-dark #prenda-dropzone *:not(svg):not(path):not(button):not(p):not(span) {
+    background: #33154A !important;
+    background-color: #33154A !important;
+    border-color: rgba(230,199,134,0.22) !important;
+  }
+</style></noscript>
   <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
   <header class="site-header" role="banner">
@@ -127,7 +335,7 @@
               <button type="button" class="btn btn--small btn--outline" id="camara-btn">Usar cámara</button>
               <button type="button" class="btn btn--small btn--outline" id="captura-btn" hidden>Capturar foto</button>
               <button type="button" class="btn btn--small" id="analizar-prenda-btn" hidden>✨ Analizar prenda completa</button>
-              <button type="button" class="btn btn--small btn--outline" id="config-api-btn" title="Configurar API Key de Gemini en sesión">🔑 API Key</button>
+              
               <button type="button" class="btn btn--small btn--outline" id="limpiar-seleccion-btn" hidden>Limpiar selección</button>
             </div>
 
@@ -217,8 +425,254 @@
   <script src="/js/page-loader.js" defer></script>
   <script src="/js/petal-burst.js" defer></script>
   
-<script id="fix-loader-all">window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(l){l.style.opacity="0";setTimeout(function(){l.style.display="none";},300);}});setTimeout(function(){var l=document.getElementById("page-loader");if(l)l.style.display="none";},1200);</script><script>document.addEventListener("DOMContentLoaded",()=>{const f=document.getElementById("prenda-input"),b=document.getElementById("analizar-prenda-btn"),kBtn=document.getElementById("config-api-btn"),c=document.getElementById("prenda-canvas"),dz=document.getElementById("prenda-dropzone"),ph=document.getElementById("prenda-placeholder"),rp=document.getElementById("color-resultado"),sw=document.getElementById("color-swatch"),nm=document.getElementById("color-nombre"),vl=document.getElementById("color-valores"),gb=document.getElementById("guia-combinaciones"),ctx=c.getContext("2d");let eb=document.createElement("p");eb.hidden=true;eb.style.cssText="margin-top:1rem;padding:0.85rem;border-radius:8px;background:#fee2e2;color:#991b1b;font-weight:600;text-align:center;border:1px solid #fca5a5;";dz.after(eb);const err=(m)=>{eb.textContent=m;eb.hidden=false;};if(kBtn)kBtn.onclick=()=>{const k=prompt("API Key (gsk_...):",sessionStorage.getItem("pb_gemini_api_key")||"");if(k&&k.trim()){sessionStorage.setItem("pb_gemini_api_key",k.trim());alert("API Key guardada.");}};if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;const img=new Image();img.onload=()=>{const s=Math.min(1,800/Math.max(img.width,img.height));c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);ctx.drawImage(img,0,0,c.width,c.height);c.hidden=false;eb.hidden=true;if(ph)ph.hidden=true;if(b)b.hidden=false;};img.src=URL.createObjectURL(file);};if(b)b.onclick=async()=>{if(c.hidden)return err("Sube una foto primero.");let key=sessionStorage.getItem("pb_gemini_api_key")||"";if(!key){key=(prompt("API Key (gsk_...):")||"").trim();if(!key)return err("Falta API Key.");sessionStorage.setItem("pb_gemini_api_key",key);}eb.hidden=true;b.disabled=true;b.textContent="Analizando...";gb.innerHTML="<tr><td colspan=3>Consultando IA...</td></tr>";try{if(!navigator.onLine)throw new Error("OFFLINE");const px=ctx.getImageData(Math.floor(c.width/2),Math.floor(c.height/2),1,1).data;const hex="#"+[px[0],px[1],px[2]].map(v=>v.toString(16).padStart(2,"0")).join("").toUpperCase();const mr=await fetch("https://api.groq.com/openai/v1/models",{headers:{Authorization:"Bearer "+key}});if(!mr.ok)throw new Error("AUTH_"+mr.status);const md=await mr.json();const modelId=(md.data||[]).find(m=>/llama|qwen|gemma|mixtral/i.test(m.id)&&!/whisper|guard|tts/i.test(m.id))?.id||md.data?.[0]?.id;const p="Eres asesor de moda de Purple Bloom. Para una prenda con color principal "+hex+", responde SOLO JSON valido sin markdown: {\"prenda\":\"Prenda tono "+hex+"\",\"hex\":\""+hex+"\",\"estilo\":\"Paleta sugerida por IA\",\"combinaciones\":[{\"color\":\"Blanco marfil\",\"hex\":\"#F5F5F3\",\"veredicto\":\"Combina bien\",\"razon\":\"Aporta luminosidad limpia\"},{\"color\":\"Beige arena\",\"hex\":\"#E8DCC4\",\"veredicto\":\"Combina bien\",\"razon\":\"Equilibrio neutro elegante\"},{\"color\":\"Dorado suave\",\"hex\":\"#CBA135\",\"veredicto\":\"Con precaucion\",\"razon\":\"Usar solo en accesorios\"},{\"color\":\"Rojo intenso\",\"hex\":\"#D32F2F\",\"veredicto\":\"Evitar\",\"razon\":\"Contraste muy saturado\"}]}";const res=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:modelId,messages:[{role:"user",content:p}],temperature:0.2})});if(!res.ok)throw new Error("HTTP_"+res.status);const d=await res.json();const raw=d.choices?.[0]?.message?.content||"";const parsed=JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);rp.hidden=false;rp.style.display="flex";sw.style.backgroundColor=parsed.hex||hex;nm.textContent=parsed.prenda||"Prenda";vl.textContent=(parsed.estilo||"")+" · "+(parsed.hex||hex);gb.innerHTML=(parsed.combinaciones||[]).map(i=>`<tr><td><span class="guia-combinaciones__chip" style="background-color:${i.hex}"></span> ${i.color}</td><td>${i.veredicto}</td><td>${i.razon}</td></tr>`).join("");}catch(e){rp.hidden=true;gb.innerHTML="<tr><td colspan=3>Error en analisis.</td></tr>";err("Error de conexion con el asistente de IA ("+e.message+"): verifica tu red o tu API Key.");}finally{b.disabled=false;b.textContent="✨ Analizar prenda completa";}};});</script></body>
+<script id="fix-loader-all">window.addEventListener("load",function(){var l=document.getElementById("page-loader");if(l){l.style.opacity="0";setTimeout(function(){l.style.display="none";},300);}});setTimeout(function(){var l=document.getElementById("page-loader");if(l)l.style.display="none";},1200);</script><script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const pintarDropzone = () => {
+      const isDark = document.body.classList.contains('pb-asesor-dark');
+      const bg = isDark ? '#33154A' : '#4A2368';
+      const dz = document.getElementById('prenda-dropzone') || document.querySelector('[class*="dropzone"]');
+      if (!dz) return;
+      dz.querySelectorAll('div, section, figure, video, canvas').forEach(el => {
+        if (el.id === 'prenda-placeholder') return;
+        el.style.setProperty('background', bg, 'important');
+        el.style.setProperty('background-color', bg, 'important');
+        el.style.setProperty('border-color', 'rgba(230,199,134,0.28)', 'important');
+      });
+    };
+    pintarDropzone();
+    new MutationObserver(pintarDropzone).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  });
+</script>
+
+
+
+
+<script type="module">
+const ENV_KEY = import.meta.env.VITE_GROQ_API_KEY || "";
+const CACHE_COLORES = new Map();
+let enCurso = false;
+
+function initAsesor() {
+  const hdr = document.querySelector("header, nav");
+  if (hdr) { hdr.style.position = "sticky"; hdr.style.top = "0"; hdr.style.zIndex = "1000"; }
+
+  const f = document.getElementById("prenda-input"),
+        c = document.getElementById("prenda-canvas"),
+        dz = document.getElementById("prenda-dropzone"),
+        ph = document.getElementById("prenda-placeholder"),
+        rp = document.getElementById("color-resultado"),
+        sw = document.getElementById("color-swatch"),
+        nm = document.getElementById("color-nombre"),
+        vl = document.getElementById("color-valores"),
+        gb = document.getElementById("guia-combinaciones"),
+        ctx = c ? c.getContext("2d", { willReadFrequently: true }) : null;
+
+  const getBtn = () => document.getElementById("analizar-prenda-btn") || Array.from(document.querySelectorAll("button")).find(x => /analizar prenda/i.test(x.textContent || ""));
+  const tbl = gb ? gb.closest("table") : null;
+  const tituloOrig = tbl ? tbl.previousElementSibling : null;
+
+  let outfitBox = document.getElementById("outfit-sugerido");
+  if (!outfitBox && tbl) {
+    outfitBox = document.createElement("div");
+    outfitBox.id = "outfit-sugerido";
+    outfitBox.style.cssText = "margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.16);background:transparent;border-radius:0;box-shadow:none;";
+    outfitBox.innerHTML = `<p class="${tituloOrig?.className || ""}" style="color:#E6C786;font-weight:700;margin-top:0;letter-spacing:0.03em;">✨ Complementos recomendados para tu look</p><table class="${tbl?.className || ""}"><thead><tr><th>Prenda</th><th>Color sugerido</th><th>Por qué</th></tr></thead><tbody><tr><td colspan="3">Sube una prenda y toca cualquier parte de la tela para ver combinaciones.</td></tr></tbody></table>`;
+    tbl.after(outfitBox);
+  }
+
+  let eb = document.getElementById("asesor-error-box");
+  if (!eb) {
+    eb = document.createElement("p");
+    eb.id = "asesor-error-box";
+    eb.hidden = true;
+    eb.style.cssText = "margin-top:1rem;padding:0.85rem;border-radius:8px;background:#fee2e2;color:#991b1b;font-weight:600;text-align:center;border:1px solid #fca5a5;";
+    if (dz) dz.after(eb);
+  }
+  const err = (m) => { eb.textContent = m; eb.hidden = false; };
+
+  let pin = document.getElementById("asesor-color-pin");
+  if (!pin) {
+    pin = document.createElement("div");
+    pin.id = "asesor-color-pin";
+    pin.style.cssText = "position:fixed;width:22px;height:22px;border-radius:50%;border:3px solid #E6C786;box-shadow:0 0 0 2px #250E36, 0 2px 8px rgba(0,0,0,0.5);pointer-events:none;transform:translate(-50%,-50%);display:none;z-index:999;";
+    document.body.appendChild(pin);
+  }
+
+  const renderResultado = (parsed, hex) => {
+    if (sw) sw.style.backgroundColor = parsed.hex || hex;
+    if (nm) nm.textContent = parsed.prenda || ("Prenda tono " + hex);
+    if (vl) vl.textContent = (parsed.estilo || "Paleta sugerida") + " · " + (parsed.hex || hex);
+    if (gb) {
+      gb.innerHTML = (parsed.combinaciones || []).map(i => `<tr><td><span class="guia-combinaciones__chip" style="background-color:${i.hex}"></span> ${i.color}</td><td>${i.veredicto}</td><td>${i.razon}</td></tr>`).join("");
+    }
+    if (outfitBox && Array.isArray(parsed.outfit)) {
+      outfitBox.hidden = false;
+      outfitBox.innerHTML = `<p class="${tituloOrig?.className || ""}" style="color:#E6C786;font-weight:700;margin-top:0;letter-spacing:0.03em;">✨ Complementos recomendados para tu look</p><table class="${tbl?.className || ""}"><thead><tr><th>Prenda</th><th>Color sugerido</th><th>Por qué</th></tr></thead><tbody>${parsed.outfit.map(o => `<tr><td><strong>${o.categoria}</strong></td><td><span class="guia-combinaciones__chip" style="background-color:${o.hex}"></span> ${o.color}</td><td>${o.razon}</td></tr>`).join("")}</tbody></table>`;
+    }
+  };
+
+  const analizarColor = async (hex) => {
+    if (enCurso) return;
+    const key = ENV_KEY || sessionStorage.getItem("pb_gemini_api_key") || "";
+    if (!key) return err("Falta configurar VITE_GROQ_API_KEY en el entorno.");
+
+    eb.hidden = true;
+    if (rp) { rp.hidden = false; rp.style.display = "flex"; }
+
+    if (CACHE_COLORES.has(hex)) {
+      renderResultado(CACHE_COLORES.get(hex), hex);
+      return;
+    }
+
+    const b = getBtn();
+    enCurso = true;
+    if (b) { b.disabled = true; b.textContent = "Analizando..."; }
+    if (sw) sw.style.backgroundColor = hex;
+    if (nm) nm.textContent = "Prenda tono " + hex;
+    if (vl) vl.textContent = "Consultando IA · " + hex;
+    if (gb) gb.innerHTML = "<tr><td colspan=3>Consultando IA...</td></tr>";
+
+    try {
+      if (!navigator.onLine) throw new Error("OFFLINE");
+      const mr = await fetch("https://api.groq.com/openai/v1/models", { headers: { Authorization: "Bearer " + key } });
+      if (!mr.ok) throw new Error("AUTH_" + mr.status);
+      const md = await mr.json();
+      const modelos = (md.data || [])
+        .map(m => m.id)
+        .filter(id => /llama|qwen|mistral|mixtral|deepseek|gpt-oss/i.test(id) && !/whisper|guard|tts|vision|embed/i.test(id));
+      if (!modelos.length) throw new Error("SIN_MODELOS_ACTIVOS");
+
+      const prompt = `Eres asesor de moda de Purple Bloom. Para una prenda cuyo color principal detectado es ${hex}, recomienda tonos armoniosos. Responde SOLO JSON valido sin markdown: {"prenda":"Prenda tono ${hex}","hex":"${hex}","estilo":"Paleta sugerida por IA","combinaciones":[{"color":"Nombre tono 1","hex":"#HEX1","veredicto":"Combina bien","razon":"Motivo breve"},{"color":"Nombre tono 2","hex":"#HEX2","veredicto":"Combina bien","razon":"Motivo breve"},{"color":"Nombre tono 3","hex":"#HEX3","veredicto":"Con precaucion","razon":"Motivo breve"},{"color":"Nombre tono 4","hex":"#HEX4","veredicto":"Evitar","razon":"Motivo breve"}],"outfit":[{"categoria":"Pantalon","color":"Color ideal de pantalon","hex":"#HEXP","razon":"Como estiliza la prenda"},{"categoria":"Zapatos","color":"Color ideal de calzado","hex":"#HEXZ","razon":"Como equilibra el look"},{"categoria":"Accesorios","color":"Tono de bolso o joyeria","hex":"#HEXA","razon":"Toque final recomendado"}]}`;
+
+      let d = null;
+      for (const modelId of modelos) {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+          body: JSON.stringify({ model: modelId, messages: [{ role: "user", content: prompt }], temperature: 0.35 })
+        });
+        if (res.ok) { d = await res.json(); break; }
+        if (res.status !== 429 && res.status !== 404) throw new Error("HTTP_" + res.status);
+      }
+      if (!d) throw new Error("LIMITE_429_ESPERA_UNOS_SEGUNDOS");
+
+      const raw = d.choices?.[0]?.message?.content || "";
+      const parsed = JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);
+      CACHE_COLORES.set(hex, parsed);
+      renderResultado(parsed, hex);
+    } catch (e) {
+      if (gb) gb.innerHTML = "<tr><td colspan=3>Error en analisis.</td></tr>";
+      err("Error de conexion con el asistente de IA (" + e.message + "): verifica tu red o espera unos segundos.");
+    } finally {
+      enCurso = false;
+      const btnDone = getBtn();
+      if (btnDone) { btnDone.disabled = false; btnDone.textContent = "✨ Analizar prenda completa"; }
+    }
+  };
+
+  const muestrearCentroYAnalizar = () => {
+    if (!c || c.hidden || !c.width) return err("Sube una foto primero.");
+    pin.style.display = "none";
+    const cx = Math.floor(c.width / 2), cy = Math.floor(c.height / 2);
+    const data = ctx.getImageData(Math.max(0, cx - 10), Math.max(0, cy - 10), Math.min(20, c.width), Math.min(20, c.height)).data;
+    let r = 0, g = 0, bl = 0, count = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] > 128) { r += data[i]; g += data[i + 1]; bl += data[i + 2]; count++; }
+    }
+    const hex = count ? "#" + [Math.round(r/count), Math.round(g/count), Math.round(bl/count)].map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase() : "#E5C69E";
+    analizarColor(hex);
+  };
+
+  if (c && ctx) {
+    c.style.cursor = "crosshair";
+    c.style.position = "relative";
+    c.style.zIndex = "20";
+    c.title = "Toca cualquier parte de la tela para elegir ese color";
+    c.addEventListener("click", (ev) => {
+      if (c.hidden) return;
+      ev.stopPropagation();
+      const r = c.getBoundingClientRect();
+      const x = Math.floor((ev.clientX - r.left) * (c.width / r.width));
+      const y = Math.floor((ev.clientY - r.top) * (c.height / r.height));
+      const px = ctx.getImageData(Math.max(0, Math.min(c.width - 1, x)), Math.max(0, Math.min(c.height - 1, y)), 1, 1).data;
+      const hex = "#" + [px[0], px[1], px[2]].map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+      pin.style.left = ev.clientX + "px";
+      pin.style.top = ev.clientY + "px";
+      pin.style.backgroundColor = hex;
+      pin.style.display = "block";
+      analizarColor(hex);
+    });
+  }
+
+  if (f && ctx) {
+    f.onchange = () => {
+      const file = f.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, 800 / Math.max(img.width, img.height));
+        c.width = Math.round(img.width * s);
+        c.height = Math.round(img.height * s);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        c.hidden = false;
+        eb.hidden = true;
+        pin.style.display = "none";
+        if (ph) ph.hidden = true;
+        if (dz) {
+          dz.querySelectorAll("div").forEach(d => {
+            if (!d.contains(c) && d.id !== "prenda-placeholder") d.style.display = "none";
+          });
+        }
+        const b = getBtn();
+        if (b) { b.hidden = false; b.disabled = false; }
+        muestrearCentroYAnalizar();
+      };
+      img.src = URL.createObjectURL(file);
+    };
+  }
+
+  document.addEventListener("click", (ev) => {
+    const clickedBtn = ev.target.closest("#analizar-prenda-btn, button");
+    if (!clickedBtn) return;
+    if (clickedBtn.id !== "analizar-prenda-btn" && !/analizar prenda/i.test(clickedBtn.textContent || "")) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    muestrearCentroYAnalizar();
+  }, true);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initAsesor);
+} else {
+  initAsesor();
+}
+</script>
+</body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
